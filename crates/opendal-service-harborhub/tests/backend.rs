@@ -93,7 +93,7 @@ fn streams_objects_and_ranges_into_existing_arrow_reader() {
         .unwrap();
         assert_eq!(reader.next_batch().await.unwrap().unwrap().num_rows(), 1);
         assert!(reader.next_batch().await.unwrap().is_none());
-        assert!(!full.info().capability().list);
+        assert!(!full.info().capability().list());
         assert_eq!(
             full.write("trajectory.json", "x").await.unwrap_err().kind(),
             ErrorKind::Unsupported

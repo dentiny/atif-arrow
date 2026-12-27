@@ -115,12 +115,11 @@ impl Service for HarborHubBackend {
     }
 
     fn capability(&self) -> Capability {
-        Capability {
-            read: true,
-            stat: true,
-            shared: true,
-            ..Default::default()
-        }
+        Capability::new().with_read(true).with_stat(true)
+    }
+
+    fn hints(&self) -> Hints {
+        Hints::new().with_shared(true)
     }
 
     fn read(&self, ctx: &OperationContext, path: &str, _args: OpRead) -> Result<Self::Reader> {

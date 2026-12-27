@@ -1,6 +1,6 @@
 use http::{HeaderValue, Method, Request};
 use opendal_core::raw::{
-    build_rooted_abs_path, new_request_build_error, percent_encode_path, ServiceInfo,
+    build_rooted_absolute_path, new_request_build_error, percent_encode_path, ServiceInfo,
 };
 use opendal_core::{Buffer, Result};
 
@@ -15,7 +15,7 @@ pub(crate) struct HarborHubCore {
 impl HarborHubCore {
     /// Build an anonymous request using the project's public gateway key and encoded object path.
     pub fn object_request(&self, method: Method, path: &str) -> Result<Request<Buffer>> {
-        let path = build_rooted_abs_path(&self.info.root(), path);
+        let path = build_rooted_absolute_path(&self.info.root(), path);
         let url = format!(
             "{}/storage/v1/object/results/{}",
             self.endpoint,
